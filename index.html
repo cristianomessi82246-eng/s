@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gmail - Account Security Alert</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+    
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(#1a1a1a, #0f0f0f);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: #202124;
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(234, 67, 53, 0.8);
+      overflow: hidden;
+      border: 1px solid #ea4335;
+    }
+    .header {
+      background: #ea4335;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+    }
+    .header .logo {
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .header .title {
+      font-size: 22px;
+      font-weight: 500;
+    }
+    .warning {
+      background: #ea4335;
+      color: white;
+      text-align: center;
+      padding: 14px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      animation: blink 1.2s infinite;
+    }
+    .content {
+      padding: 35px 30px;
+      text-align: center;
+    }
+    .email-box {
+      background: #3c4043;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 21px;
+      margin: 20px 0;
+      word-break: break-all;
+      color: #e8eaed;
+    }
+    .progress-container {
+      margin: 35px 0;
+    }
+    .progress-bar {
+      height: 14px;
+      background: #3c4043;
+      border-radius: 9999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ea4335, #fbbc05, #ea4335);
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .percent {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #fbbc05;
+    }
+    .log {
+      background: #1a1a1a;
+      padding: 18px;
+      margin: 30px 0;
+      height: 210px;
+      overflow-y: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 14.5px;
+      text-align: left;
+      line-height: 1.7;
+      color: #00ff9d;
+      border-radius: 8px;
+      border: 1px solid #333;
+    }
+    .btn {
+      margin-top: 15px;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 500;
+      background: #ea4335;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #c5221f;
+      transform: scale(1.03);
+    }
+    .final-screen {
+      display: none;
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .final-screen h1 {
+      font-size: 32px;
+      color: #fbbc05;
+      margin-bottom: 15px;
+    }
+    @keyframes blink { 50% { opacity: 0.4; } }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%,80%{transform:translateX(-8px)} 40%,60%{transform:translateX(8px)} }
+  </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+  <div class="header">
+    <span class="logo">G</span>
+    <div class="title">Gmail</div>
+    <div style="margin-left:auto; font-size:14px; opacity:0.9;">Account Security • Google</div>
+  </div>
+
+  <div class="warning">
+    ⚠️ CẢNH BÁO: TÀI KHOẢN ĐANG BỊ DAMAGE ⚠️
+  </div>
+
+  <div class="content">
+    <p style="font-size:18px;">Đang xử lý tài khoản Gmail của bạn</p>
+    <div class="email-box" id="email">khanh.ngoc.ha@gmail.com</div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="percent" id="percent-text">0% - Đang damage tài khoản...</div>
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <button class="btn" id="stop-btn">DỪNG LẠI NGAY (không có tác dụng)</button>
+    <p style="margin-top:20px; font-size:13px; color:#aaa;">Trang này là fake 100% - Chỉ để troll vui</p>
+  </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="final-screen" id="final-screen">
+  <h1>✅ TÀI KHOẢN ĐÃ BỊ DAMAGE HOÀN TOÀN</h1>
+  <p style="font-size:24px; margin:20px 0; color:#fbbc05;">khanh.ngoc.ha@gmail.com</p>
+  <p style="font-size:22px; line-height:1.5;">
+    Tất cả email, dữ liệu, 2FA đã bị xóa vĩnh viễn.<br>
+    <strong style="color:#ea4335;">🤡 CHỈ LÀ TROLL THÔI KHÁNH ƠI!</strong><br>
+    Acc Tường Vi của mày đã bị lộ rồi 💀
+  </p>
+  <button onclick="location.reload()" style="margin-top:30px; padding:16px 50px; font-size:18px; background:#ea4335; color:white; border:none; border-radius:8px; cursor:pointer;">
+    LÀM LẠI TỪ ĐẦU
+  </button>
+</div>
+
+<script>
+  let progress = 0;
+  const progressEl = document.getElementById('progress');
+  const percentEl = document.getElementById('percent-text');
+  const logEl = document.getElementById('log');
+  const finalScreen = document.getElementById('final-screen');
+  const mainContainer = document.getElementById('main-container');
+
+  const logMessages = [
+    "[00:01] Kết nối server Google thành công",
+    "[00:03] Đang tải 18,472 email...",
+    "[00:07] Xóa toàn bộ email thành công",
+    "[00:12] Tắt xác thực 2 lớp (2FA)",
+    "[00:18] Xóa dữ liệu Drive & Photos",
+    "[00:25] Xóa lịch sử đăng nhập toàn bộ",
+    "[00:32] Khởi động chế độ tự hủy vĩnh viễn...",
+    "[00:45] Tài khoản sẽ bị xóa hoàn toàn trong 5 giây..."
+  ];
+
+  let i = 0;
+  const interval = setInterval(() => {
+    progress += Math.random() * 9 + 4;
+    if (progress >= 100) progress = 100;
+
+    progressEl.style.width = progress + '%';
+    percentEl.textContent = Math.floor(progress) + '% - Đang damage tài khoản...';
+
+    if (Math.random() > 0.65 && i < logMessages.length) {
+      logEl.innerHTML += logMessages[i] + '<br>';
+      logEl.scrollTop = logEl.scrollHeight;
+      i++;
+    }
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        mainContainer.style.display = 'none';
+        finalScreen.style.display = 'block';
+        document.body.style.background = '#3c0f0f';
+        
+        // Shake effect
+        document.body.style.animation = 'shake 0.4s infinite';
+        setTimeout(() => document.body.style.animation = '', 2500);
+      }, 1200);
+    }
+  }, 160);
+
+  // Button troll
+  document.getElementById('stop-btn').addEventListener('click', () => {
+    alert("😂 Không dừng được đâu Khánh!\nAcc Tường Vi của mày đã bị lộ hết rồi 🤡");
+  });
+
+  // Click email để troll
+  document.getElementById('email').addEventListener('click', () => {
+    const el = document.getElementById('email');
+    el.style.color = '#fbbc05';
+    el.textContent = "khanh.ngoc.ha@gmail.com ← Đây là acc Tường Vi của mày";
+  });
+</script>
+</body>
+</html>
