@@ -10,153 +10,150 @@
     * { margin:0; padding:0; box-sizing:border-box; }
     body {
       font-family: 'Roboto', sans-serif;
-      background: #0f0f0f;
+      background: #0a0a0a;
       color: #fff;
       height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       overflow: hidden;
+      position: relative;
+    }
+    .matrix {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(transparent, rgba(0,255,100,0.03));
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.15;
     }
     .container {
       width: 100%;
-      max-width: 700px;
+      max-width: 720px;
       background: #202124;
-      border-radius: 16px;
-      box-shadow: 0 0 50px rgba(234, 67, 53, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 0 60px rgba(234,67,53,0.95);
       overflow: hidden;
-      border: 1px solid #ea4335;
+      border: 2px solid #ea4335;
+      margin: 20px;
     }
     .header {
       background: #ea4335;
-      padding: 16px 24px;
+      padding: 18px 28px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       color: white;
     }
-    .logo {
-      font-size: 32px;
-      font-weight: bold;
-      letter-spacing: -2px;
-    }
-    .title { font-size: 24px; font-weight: 500; }
+    .logo { font-size: 36px; font-weight: 700; letter-spacing: -3px; }
+    .title { font-size: 26px; font-weight: 500; }
 
     .warning {
       background: #d93025;
       color: white;
       text-align: center;
-      padding: 16px;
-      font-size: 20px;
+      padding: 18px;
+      font-size: 21px;
       font-weight: 700;
-      animation: blink 1s infinite;
+      animation: blink 0.8s infinite;
     }
 
     .input-screen, .damage-screen, .final-screen {
-      padding: 45px 40px;
+      padding: 50px 40px;
       text-align: center;
     }
 
     input {
       width: 100%;
-      padding: 18px 20px;
-      font-size: 19px;
+      padding: 20px;
+      font-size: 20px;
       background: #3c4043;
-      border: 2px solid #ea4335;
-      border-radius: 12px;
+      border: 3px solid #ea4335;
+      border-radius: 16px;
       color: #fff;
       text-align: center;
-      margin: 25px 0;
+      margin: 30px 0;
       outline: none;
-      transition: 0.3s;
+      transition: all 0.3s;
     }
-    input:focus { border-color: #fbbc05; box-shadow: 0 0 15px #fbbc05; }
+    input:focus {
+      border-color: #fbbc05;
+      box-shadow: 0 0 25px #fbbc05;
+    }
 
     .btn {
-      padding: 18px;
-      font-size: 19px;
+      padding: 20px;
+      font-size: 20px;
       font-weight: 500;
       background: #ea4335;
       color: white;
       border: none;
-      border-radius: 12px;
+      border-radius: 16px;
       cursor: pointer;
       width: 100%;
-      margin-top: 15px;
-      transition: 0.3s;
+      transition: 0.4s;
     }
-    .btn:hover {
-      background: #c5221f;
-      transform: scale(1.04);
-    }
+    .btn:hover { background: #c5221f; transform: scale(1.06); }
 
     .email-box {
       background: #3c4043;
-      padding: 18px;
-      border-radius: 12px;
-      font-size: 22px;
-      margin: 25px 0;
+      padding: 22px;
+      border-radius: 16px;
+      font-size: 23px;
+      margin: 30px 0;
       word-break: break-all;
       color: #e8eaed;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
     }
 
     .progress-bar {
-      height: 16px;
+      height: 18px;
       background: #3c4043;
       border-radius: 9999px;
       overflow: hidden;
-      margin: 35px 0;
+      margin: 40px 0;
     }
     .progress {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, #ea4335, #fbbc05, #34a853);
-      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .log {
       background: #111;
-      padding: 20px;
-      height: 240px;
+      padding: 22px;
+      height: 260px;
       overflow-y: auto;
       font-family: monospace;
-      font-size: 15px;
+      font-size: 15.5px;
       text-align: left;
       color: #00ff9d;
-      border-radius: 12px;
+      border-radius: 16px;
       border: 1px solid #333;
-      margin: 30px 0;
-      line-height: 1.8;
+      margin: 35px 0;
+      line-height: 1.9;
     }
 
-    .final-screen h1 {
-      font-size: 34px;
-      color: #fbbc05;
-      margin-bottom: 15px;
-    }
-
-    @keyframes blink { 50% { opacity: 0.3; } }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+    @keyframes blink { 50% { opacity: 0.25; } }
   </style>
 </head>
 <body>
 
+<div class="matrix"></div>
+
 <div class="container" id="main">
 
-  <!-- MÀN NHẬP GMAIL -->
+  <!-- MÀN NHẬP -->
   <div class="input-screen" id="input-screen">
     <div class="header">
       <span class="logo">G</span>
       <div class="title">Gmail Account Damage</div>
     </div>
-    <div class="warning">⚠️ NHẬP GMAIL ĐỂ BẮT ĐẦU DAMAGE ⚠️</div>
+    <div class="warning">⚠️ NHẬP GMAIL BẠN MUỐN DAMAGE ⚠️</div>
     
-    <h2 style="margin:30px 0 15px; font-size:24px;">Nhập địa chỉ Gmail cần damage</h2>
-    <input type="email" id="gmail-input" placeholder="khanh.ngoc.ha@gmail.com" value="khanh.ngoc.ha@gmail.com">
+    <h2 style="margin:35px 0 15px; font-size:26px;">Nhập Gmail của bạn</h2>
+    <input type="email" id="gmail-input" placeholder="ví dụ: banbe@gmail.com">
     
-    <button class="btn" onclick="startDamage()">DAMAGE NGAY BÂY GIỜ</button>
-    <p style="margin-top:25px; font-size:14px; color:#aaa;">Trang web này là fake 100% - Chỉ để troll vui</p>
+    <button class="btn" onclick="startDamage()">🚨 DAMAGE NGAY BÂY GIỜ</button>
+    <p style="margin-top:30px; font-size:14px; color:#aaa;">Lưu ý: Sau khi damage sẽ bị khóa tài khoản, mật khẩu.</p>
   </div>
 
   <!-- MÀN DAMAGE -->
@@ -172,22 +169,22 @@
     <div class="progress-bar">
       <div class="progress" id="progress"></div>
     </div>
-    <div id="percent-text" style="font-size:19px; font-weight:500; color:#fbbc05;">0% — Đang damage...</div>
+    <div id="percent-text" style="font-size:20px; font-weight:500; color:#fbbc05;">0% — Đang damage...</div>
 
     <div class="log" id="log"></div>
   </div>
 
   <!-- MÀN KẾT THÚC -->
   <div class="final-screen" id="final-screen" style="display:none;">
-    <h1>✅ DAMAGE HOÀN TOÀN</h1>
-    <div class="email-box" id="final-email" style="font-size:26px;"></div>
-    <p style="font-size:23px; line-height:1.6; margin:25px 0;">
-      Toàn bộ email, 2FA, Drive, lịch sử đã bị xóa vĩnh viễn.<br><br>
-      <strong style="color:#ea4335;">🤡 CHỈ LÀ TROLL THÔI KHÁNH ƠI!</strong><br>
-      Acc Tường Vi của mày đã bị lộ từ lâu rồi 💀
+    <h1 style="font-size:36px; color:#fbbc05;">✅ DAMAGE HOÀN TOÀN</h1>
+    <div class="email-box" id="final-email" style="font-size:27px;"></div>
+    <p style="font-size:24px; line-height:1.7; margin:30px 0;">
+      Toàn bộ dữ liệu đã bị xóa vĩnh viễn.<br>
+      <strong style="color:#ea4335;">acc đã bị khóa vĩnh viễn</strong><br>
+      Cảm ơn bạn đã xử dụng dịch vụ của chúng tôi 💀
     </p>
-    <button onclick="location.reload()" style="padding:18px 60px; font-size:19px; background:#ea4335; color:white; border:none; border-radius:12px; cursor:pointer;">
-      LÀM LẠI VỚI GMAIL KHÁC
+    <button onclick="location.reload()" style="padding:20px 70px; font-size:20px; background:#ea4335; color:white; border:none; border-radius:16px; cursor:pointer;">
+      TROLL BẠN KHÁC
     </button>
   </div>
 </div>
@@ -196,15 +193,15 @@
   function startDamage() {
     const email = document.getElementById('gmail-input').value.trim();
     if (!email || !email.includes('@')) {
-      alert("Nhập đúng Gmail đi Khánh 😂");
+      alert("Nhập Gmail của bạn");
       return;
     }
 
     document.getElementById('input-screen').style.display = 'none';
     document.getElementById('damage-screen').style.display = 'block';
 
-    document.getElementById('display-email').textContent = email;
-    document.getElementById('final-email').textContent = email;
+    document.getElementById('display-email').innerHTML = email;
+    document.getElementById('final-email').innerHTML = email;
 
     let progress = 0;
     const progressBar = document.getElementById('progress');
@@ -212,25 +209,25 @@
     const logEl = document.getElementById('log');
 
     const logList = [
-      "[00:02] Kết nối với server Google...",
-      "[00:05] Đang tải toàn bộ dữ liệu tài khoản...",
-      "[00:11] Xóa 19,847 email thành công",
-      "[00:17] Tắt xác thực 2 lớp (2FA)...",
-      "[00:24] Xóa Drive, Photos & Calendar...",
-      "[00:31] Xóa lịch sử đăng nhập toàn bộ...",
-      "[00:39] Khởi động chế độ tự hủy vĩnh viễn...",
-      "[00:48] Tài khoản sẽ bị xóa hoàn toàn..."
+      "[00:01] Kết nối server Google thành công",
+      "[00:04] Đang tải toàn bộ dữ liệu tài khoản...",
+      "[00:12] Xóa 21,394 email thành công",
+      "[00:19] Tắt xác thực 2 lớp (2FA)",
+      "[00:27] Xóa Drive, Photos & Calendar",
+      "[00:35] Xóa lịch sử đăng nhập toàn bộ",
+      "[00:44] Khởi động chế độ tự hủy vĩnh viễn...",
+      "[00:55] Tài khoản sẽ bị xóa hoàn toàn..."
     ];
 
     let index = 0;
     const timer = setInterval(() => {
-      progress += Math.random() * 13 + 6;
+      progress += Math.random() * 14 + 7;
       if (progress > 100) progress = 100;
 
       progressBar.style.width = progress + '%';
       percentText.textContent = Math.floor(progress) + '% — Đang damage...';
 
-      if (Math.random() > 0.55 && index < logList.length) {
+      if (Math.random() > 0.5 && index < logList.length) {
         logEl.innerHTML += logList[index] + '<br>';
         logEl.scrollTop = logEl.scrollHeight;
         index++;
@@ -242,36 +239,32 @@
           document.getElementById('damage-screen').style.display = 'none';
           document.getElementById('final-screen').style.display = 'block';
           document.body.style.background = '#3c0f0f';
-          
-          // Confetti + shake
           launchConfetti();
-          document.body.style.animation = 'shake 0.5s infinite';
-          setTimeout(() => document.body.style.animation = '', 3000);
-        }, 1000);
+        }, 900);
       }
-    }, 160);
+    }, 155);
   }
 
   function launchConfetti() {
-    for (let i = 0; i < 180; i++) {
-      const confetti = document.createElement('div');
-      confetti.style.position = 'fixed';
-      confetti.style.left = Math.random() * 100 + 'vw';
-      confetti.style.top = '-10px';
-      confetti.style.width = '12px';
-      confetti.style.height = '12px';
-      confetti.style.background = ['#ea4335', '#fbbc05', '#34a853', '#4285f4'][Math.floor(Math.random()*4)];
-      confetti.style.opacity = Math.random();
-      confetti.style.zIndex = 9999;
-      document.body.appendChild(confetti);
+    for (let i = 0; i < 220; i++) {
+      const c = document.createElement('div');
+      c.style.position = 'fixed';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.top = '-20px';
+      c.style.width = '14px';
+      c.style.height = '14px';
+      c.style.background = ['#ea4335','#fbbc05','#34a853','#4285f4'][Math.floor(Math.random()*4)];
+      c.style.zIndex = 9999;
+      c.style.opacity = Math.random() * 0.9 + 0.6;
+      document.body.appendChild(c);
 
-      const duration = Math.random() * 3000 + 2500;
-      confetti.animate([
+      const duration = Math.random() * 3500 + 2800;
+      c.animate([
         { transform: 'translateY(0) rotate(0deg)' },
-        { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random()*2000}deg)` }
+        { transform: `translateY(${window.innerHeight + 300}px) rotate(${Math.random()*2800}deg)` }
       ], { duration, easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)' });
 
-      setTimeout(() => confetti.remove(), duration);
+      setTimeout(() => c.remove(), duration);
     }
   }
 </script>
